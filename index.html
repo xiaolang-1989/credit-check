@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>客商失信被执行人快捷查询</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background: #f5f6fa;
+    color: #333;
+    line-height: 1.6;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    color: white;
+    padding: 20px 16px 16px;
+  }
+  .header h1 { font-size: 18px; font-weight: 600; }
+  .header p { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+  .container { max-width: 480px; margin: 0 auto; padding: 16px; }
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a73e8;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e8eaed;
+  }
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 6px;
+  }
+  label .required { color: #e53935; margin-left: 2px; }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 1.5px solid #dadce0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  input[type="text"]:focus { border-color: #1a73e8; }
+  input[type="text"].error { border-color: #e53935; }
+  .hint { font-size: 12px; color: #888; margin-top: 6px; }
+  .field-group { margin-bottom: 18px; }
+  .btn-submit {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #1a73e8, #1565c0);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-submit:active { opacity: 0.85; }
+  .disclaimer {
+    background: #fffde7;
+    border-left: 3px solid #fbc02d;
+    padding: 14px;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.8;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 16px;
+  }
+  .disclaimer strong { color: #e65100; }
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    padding: 20px 16px 30px;
+  }
+  .toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.78);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 999;
+    display: none;
+    text-align: center;
+    max-width: 260px;
+  }
+  .link-btn {
+    display: block;
+    padding: 12px 14px;
+    background: #f8f9ff;
+    border: 1px solid #dce3f7;
+    border-radius: 8px;
+    color: #1a73e8;
+    font-size: 14px;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .link-btn:active { background: #e8edff; }
+  .tip-box {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #2e7d32;
+    line-height: 1.8;
+  }
+  .tip-box strong { color: #1b5e20; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>⚖️ 客商失信被执行人快捷查询</h1>
+  <p>湖南产业招商经理人联盟 · 内部公益工具</p>
+</div>
+
+<div class="container">
+
+  <div class="disclaimer">
+    <strong>⚠️ 免责声明</strong><br>
+    本工具仅跳转法院官网，不采集存储任何数据，结果以官网为准，仅供招商参考。
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 查询信息填写</div>
+
+    <div class="tip-box">
+      <strong>📌 使用说明</strong><br>
+      1. 只需填写<strong>完整姓名</strong>，不需要身份证号、公司名称<br>
+      2. 点击查询后将<strong>自动跳转</strong>到最高人民法院「中国执行信息公开网」<br>
+      3. 在官网页面中输入姓名，可<strong>模糊查出所有同名人员的失信记录</strong>
+    </div>
+
+    <div class="field-group">
+      <label>被查询人姓名<span class="required">*</span></label>
+      <input type="text" id="name" placeholder="填写合作客商、企业实控人完整姓名" autocomplete="off">
+      <div class="hint">只需填写姓名即可，系统会跳转法院官网进行模糊查询</div>
+    </div>
+
+    <button class="btn-submit" onclick="doSubmit()">查询失信被执行人信息</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📌 其他尽调入口</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a class="link-btn" href="https://zxgk.court.gov.cn/xgl/">限制高消费人员查询</a>
+      <a class="link-btn" href="https://wenshu.court.gov.cn/">个人涉诉裁判文书查询</a>
+      <a class="link-btn" href="http://www.gsxt.gov.cn/">企业工商/经营异常查询</a>
+      <a class="link-btn" href="https://www.creditchina.gov.cn/">信用中国</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    湖南产业招商经理人联盟 · 公益内部工具<br>
+    仅限联盟会员使用 · 严禁外传
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(function() { t.style.display = 'none'; }, 2000);
+}
+
+function doSubmit() {
+  var name = document.getElementById('name').value.trim();
+
+  if (!name) {
+    document.getElementById('name').classList.add('error');
+    showToast('请填写被查询人姓名');
+    return;
+  }
+  document.getElementById('name').classList.remove('error');
+
+  showToast('正在跳转法院官网...');
+  setTimeout(function() {
+    window.location.href = 'https://zxgk.court.gov.cn/shixin/';
+  }, 800);
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') doSubmit();
+});
+
+document.getElementById('name').addEventListener('input', function() {
+  this.classList.remove('error');
+});
+</script>
+
+</body>
+</html>
